@@ -18,11 +18,12 @@ public:
     inline void add(int a, int b, const long long cost) noexcept {
         a -= indexed, b -= indexed;
         (*this)[a].emplace_back(a, b, id, cost);
-        edges.emplace_back(a, b, id++, cost);
+        edges.emplace_back(a, b, id, cost);
         if(undirected) {
-            (*this)[b].emplace_back(b, a, --id, cost);
-            edges.emplace_back(b, a, id++, cost);
+            (*this)[b].emplace_back(b, a, id, cost);
+            edges.emplace_back(b, a, id, cost);
         }
+        id++;
     }
     inline void input(const int m) noexcept {
         for([[maybe_unused]] const auto _: std::views::iota(0, m)) {
