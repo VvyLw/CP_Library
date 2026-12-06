@@ -36,24 +36,24 @@ data:
     public:\r\n    graph(){}\r\n    graph(const int n, const int indexed_ = 1): indexed(indexed_),\
     \ id(0){ this->resize(n); }\r\n    inline void add(int a, int b) noexcept {\r\n\
     \        a -= indexed, b-= indexed;\r\n        (*this)[a].emplace_back(a, b, id);\r\
-    \n        edges.emplace_back(a, b, id++);\r\n        if(undirected) {\r\n    \
-    \        (*this)[b].emplace_back(b, a, --id);\r\n            edges.emplace_back(b,\
-    \ a, id++);\r\n        }\r\n    }\r\n    inline void input(const int m) noexcept\
-    \ {\r\n        for([[maybe_unused]] const auto _: std::views::iota(0, m)) {\r\n\
-    \            int a, b;\r\n            std::cin >> a >> b;\r\n            add(a,\
-    \ b);\r\n        }\r\n    }\r\n    inline std::vector<edge> get_edge() const noexcept\
-    \ { return edges; }\r\n    inline std::vector<int> all_dist(const int v) noexcept\
-    \ {\r\n        std::vector<int> d(this -> size(), -1);\r\n        std::queue<int>\
-    \ q;\r\n        d[v] = 0;\r\n        q.emplace(v);\r\n        while(!q.empty())\
-    \ {\r\n            const int tmp = q.front();\r\n            q.pop();\r\n    \
-    \        for(const auto &el: (*this)[tmp]) {\r\n                if(d[el] != -1)\
-    \ {\r\n                    continue;\r\n                }\r\n                d[el]\
-    \ = d[tmp] + 1;\r\n                q.emplace(el);\r\n            }\r\n       \
-    \ }\r\n        return d;\r\n    }\r\n    inline int dist(const int u, const int\
-    \ v) noexcept { return all_dist(u)[v]; }\r\n    inline std::vector<int> t_sort()\
-    \ noexcept {\r\n        const int n = this->size();\r\n\t\tstd::vector<int> deg(n);\r\
-    \n\t\tfor(const auto i: std::views::iota(0, n)) {\r\n\t\t\tfor(const auto ed:\
-    \ (*this)[i]) {\r\n\t\t\t\tdeg[ed]++;\r\n\t\t\t}\r\n\t\t}\r\n\t\tstd::stack<int>\
+    \n        edges.emplace_back(a, b, id);\r\n        if(undirected) {\r\n      \
+    \      (*this)[b].emplace_back(b, a, id);\r\n            edges.emplace_back(b,\
+    \ a, id);\r\n        }\r\n        id++;\r\n    }\r\n    inline void input(const\
+    \ int m) noexcept {\r\n        for([[maybe_unused]] const auto _: std::views::iota(0,\
+    \ m)) {\r\n            int a, b;\r\n            std::cin >> a >> b;\r\n      \
+    \      add(a, b);\r\n        }\r\n    }\r\n    inline std::vector<edge> get_edge()\
+    \ const noexcept { return edges; }\r\n    inline std::vector<int> all_dist(const\
+    \ int v) noexcept {\r\n        std::vector<int> d(this -> size(), -1);\r\n   \
+    \     std::queue<int> q;\r\n        d[v] = 0;\r\n        q.emplace(v);\r\n   \
+    \     while(!q.empty()) {\r\n            const int tmp = q.front();\r\n      \
+    \      q.pop();\r\n            for(const auto &el: (*this)[tmp]) {\r\n       \
+    \         if(d[el] != -1) {\r\n                    continue;\r\n             \
+    \   }\r\n                d[el] = d[tmp] + 1;\r\n                q.emplace(el);\r\
+    \n            }\r\n        }\r\n        return d;\r\n    }\r\n    inline int dist(const\
+    \ int u, const int v) noexcept { return all_dist(u)[v]; }\r\n    inline std::vector<int>\
+    \ t_sort() noexcept {\r\n        const int n = this->size();\r\n\t\tstd::vector<int>\
+    \ deg(n);\r\n\t\tfor(const auto i: std::views::iota(0, n)) {\r\n\t\t\tfor(const\
+    \ auto ed: (*this)[i]) {\r\n\t\t\t\tdeg[ed]++;\r\n\t\t\t}\r\n\t\t}\r\n\t\tstd::stack<int>\
     \ sk;\r\n\t\tfor(const auto i: std::views::iota(0, n)) {\r\n\t\t\tif(deg[i] ==\
     \ 0) {\r\n\t\t\t\tsk.emplace(i);\r\n\t\t\t}\r\n\t\t}\r\n\t\tstd::vector<int> ord;\r\
     \n\t\twhile(!sk.empty()) {\r\n\t\t\tconst auto tmp = sk.top();\r\n           \
@@ -124,7 +124,7 @@ data:
   isVerificationFile: true
   path: test/lca.test.cpp
   requiredBy: []
-  timestamp: '2025-06-14 01:07:36+09:00'
+  timestamp: '2026-12-06 16:39:33+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/lca.test.cpp

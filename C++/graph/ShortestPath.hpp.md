@@ -54,16 +54,16 @@ data:
   isVerificationFile: false
   path: C++/graph/ShortestPath.hpp
   requiredBy:
-  - C++/graph/diameter.hpp
   - C++/graph/WeightedGraph.hpp
+  - C++/graph/diameter.hpp
   timestamp: '2025-06-14 01:07:36+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/dijkstra.test.cpp
-  - test/shortestpath.test.cpp
   - test/spfa.test.cpp
-  - test/warshallfloyd.test.cpp
   - test/tree_diameter.test.cpp
+  - test/warshallfloyd.test.cpp
+  - test/shortestpath.test.cpp
 documentation_of: C++/graph/ShortestPath.hpp
 layout: document
 redirect_from:
